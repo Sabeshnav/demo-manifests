@@ -25,7 +25,7 @@ spec:
       containers:
         - name: demo-app
           # Jenkins will update this tag automatically later.
-          image: localhost:5001/demo-app:a3f8b52
+          image: localhost:5001/demo-app:be59a77
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
