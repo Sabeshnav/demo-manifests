@@ -1,5 +1,0 @@
-# A namespace is a folder inside the cluster: everything for this app lives in "demo".
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: demo

@@ -1,0 +1,39 @@
+# Settings for the demo-app chart. Change a value, git push, and Argo CD applies it.
+
+# Number of pods running the app.
+replicaCount: 3
+
+image:
+  repository: localhost:5001/demo-app
+  # Jenkins updates this line after every successful build. Don't rename the key.
+  tag: "be59a77"
+  pullPolicy: IfNotPresent
+
+app:
+  port: 3000
+  # Fake warm-up time: /health/ready returns 503 until it has passed.
+  startupDelaySecs: 5
+
+service:
+  type: NodePort
+  port: 80
+  # kind maps this to http://localhost:30080 on your laptop.
+  nodePort: 30080
+
+probes:
+  readiness:
+    path: /health/ready
+    periodSeconds: 2
+    failureThreshold: 1
+  liveness:
+    path: /health/live
+    initialDelaySeconds: 3
+    periodSeconds: 10
+    failureThreshold: 3
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 16Mi
+  limits:
+    memory: 64Mi

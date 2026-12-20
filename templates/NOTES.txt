@@ -1,0 +1,4 @@
+demo-app is running {{ .Values.replicaCount }} pod(s) of {{ .Values.image.repository }}:{{ .Values.image.tag }}
+
+  curl localhost:{{ .Values.service.nodePort }}/hello
+  kubectl -n {{ .Release.Namespace }} get pods -l app={{ .Release.Name }}

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: demo-app
+description: Helm chart for demo-app, the Rust service from the cicd-pipeline repo
+type: application
+version: 0.1.0
