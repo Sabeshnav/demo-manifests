@@ -6,7 +6,7 @@ replicaCount: 3
 image:
   repository: localhost:5001/demo-app
   # Jenkins updates this line after every successful build. Don't rename the key.
-  tag: "024ff3f"
+  tag: "84b723e"
   pullPolicy: IfNotPresent
 
 app:
