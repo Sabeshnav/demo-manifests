@@ -1,7 +1,7 @@
 # Settings for the demo-app chart. Change a value, git push, and Argo CD applies it.
 
 # Number of pods running the app.
-replicaCount: 3
+replicaCount: 6
 
 image:
   repository: localhost:5001/demo-app
